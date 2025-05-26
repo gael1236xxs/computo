@@ -1,0 +1,47 @@
+.mat-card {
+  padding: 1rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 600px;
+}
+
+.custom-table-container {
+  width: 95vw;        /* O usa 100% si quieres a pantalla completa */
+  margin: 2rem auto;  /* Le damos espacio superior/inferior y lo centramos */
+  padding: 2rem;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+th.mat-header-cell, td.mat-cell {
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+th.mat-header-cell.nombre-col,
+td.mat-cell.nombre-col {
+  width: 150px;
+}
+
+th.mat-header-cell.tipo-col,
+td.mat-cell.tipo-col {
+  width: 100px;
+}
+
+.titulo-simple {
+  font-weight: bold;
+  margin-bottom: 1rem; /* Esto da la separación que necesitas */
+  font-size: 18px;
+}

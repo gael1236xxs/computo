@@ -1,0 +1,57 @@
+<form [formGroup]="form" (ngSubmit)="guardar()" class="formulario-equipo">
+  <h3>Nuevo equipo</h3>
+  <mat-form-field style="width: 100%;">
+    <mat-label>Tipo</mat-label>
+    <input matInput formControlName="tipo" required>
+  </mat-form-field>
+
+  <mat-form-field style="width: 100%;">
+    <mat-label>marca</mat-label>
+    <input matInput formControlName="marca" required>
+  </mat-form-field>
+
+  <mat-form-field style="width: 100%;">
+    <mat-label>modelo</mat-label>
+    <input matInput formControlName="modelo" required>
+  </mat-form-field>
+
+  <mat-form-field style="width: 100%;">
+    <mat-label>numeroSerie</mat-label>
+    <input matInput formControlName="numeroSerie" required>
+  </mat-form-field>
+
+  <mat-form-field style="width: 100%;">
+    <mat-label>estado</mat-label>
+    <input matInput formControlName="estado" required>
+  </mat-form-field>
+
+ <mat-form-field style="width: 100%;">
+            <mat-label>Fecha de Aquisicion</mat-label>
+            <input matInput [matDatepicker]="picker1" formControlName="fechaAdquisicion" placeholder="Fecha de adquisicion">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field style="width: 100%;">
+            <mat-label>Garantia</mat-label>
+            <input matInput [matDatepicker]="picker2" formControlName="garantiaFin" placeholder="Garantia">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+          </mat-form-field>
+
+<mat-form-field style="width: 100%;">
+  <mat-label>Ubicación</mat-label>
+  <mat-select formControlName="ubicacionId" required>
+    <mat-option *ngFor="let ubicacion of ubicaciones" [value]="ubicacion.ubicacionId">
+      {{ ubicacion.departamento }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+  <!-- Más campos como marca, modelo, etc. -->
+
+  <div class="acciones">
+    <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Guardar</button>
+  </div>
+</form>
