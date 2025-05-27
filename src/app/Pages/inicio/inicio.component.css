@@ -10,8 +10,8 @@ table {
 }
 
 .custom-table-container {
-  width: 95vw;        /* O usa 100% si quieres a pantalla completa */
-  margin: 2rem auto;  /* Le damos espacio superior/inferior y lo centramos */
+  width: 95vw; /* O usa 100% si quieres a pantalla completa */
+  margin: 2rem auto; /* Le damos espacio superior/inferior y lo centramos */
   padding: 2rem;
   background-color: #f9f9f9;
   border-radius: 12px;
@@ -19,13 +19,13 @@ table {
   overflow-x: auto;
 }
 
-
 .mat-form-field {
   width: 100%;
   margin-bottom: 1rem;
 }
 
-th.mat-header-cell, td.mat-cell {
+th.mat-header-cell,
+td.mat-cell {
   padding: 8px 16px;
   white-space: nowrap;
 }
@@ -44,4 +44,17 @@ td.mat-cell.tipo-col {
   font-weight: bold;
   margin-bottom: 1rem; /* Esto da la separación que necesitas */
   font-size: 18px;
+}
+
+.titulo-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.titulo-seccion h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
 }

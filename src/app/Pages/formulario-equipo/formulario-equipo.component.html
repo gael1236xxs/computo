@@ -1,57 +1,83 @@
 <form [formGroup]="form" (ngSubmit)="guardar()" class="formulario-equipo">
   <h3>Nuevo equipo</h3>
-  <mat-form-field style="width: 100%;">
-    <mat-label>Tipo</mat-label>
-    <input matInput formControlName="tipo" required>
-  </mat-form-field>
 
-  <mat-form-field style="width: 100%;">
-    <mat-label>marca</mat-label>
-    <input matInput formControlName="marca" required>
-  </mat-form-field>
+  <div class="campo">
+    <mat-form-field appearance="outline">
+      <mat-label>Tipo</mat-label>
+      <input matInput formControlName="tipo" required />
+    </mat-form-field>
 
-  <mat-form-field style="width: 100%;">
-    <mat-label>modelo</mat-label>
-    <input matInput formControlName="modelo" required>
-  </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Marca</mat-label>
+      <input matInput formControlName="marca" required />
+    </mat-form-field>
+  </div>
 
-  <mat-form-field style="width: 100%;">
-    <mat-label>numeroSerie</mat-label>
-    <input matInput formControlName="numeroSerie" required>
-  </mat-form-field>
+  <div class="campo">
+    <mat-form-field appearance="outline">
+      <mat-label>Modelo</mat-label>
+      <input matInput formControlName="modelo" required />
+    </mat-form-field>
 
-  <mat-form-field style="width: 100%;">
-    <mat-label>estado</mat-label>
-    <input matInput formControlName="estado" required>
-  </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Número de Serie</mat-label>
+      <input matInput formControlName="numeroSerie" required />
+    </mat-form-field>
+  </div>
 
- <mat-form-field style="width: 100%;">
-            <mat-label>Fecha de Aquisicion</mat-label>
-            <input matInput [matDatepicker]="picker1" formControlName="fechaAdquisicion" placeholder="Fecha de adquisicion">
-            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-            <mat-datepicker #picker1></mat-datepicker>
-          </mat-form-field>
+  <div class="campo">
+    <mat-form-field appearance="outline">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estado" required>
+        <mat-option *ngFor="let estado of estados" [value]="estado">
+          {{ estado }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
 
-          <mat-form-field style="width: 100%;">
-            <mat-label>Garantia</mat-label>
-            <input matInput [matDatepicker]="picker2" formControlName="garantiaFin" placeholder="Garantia">
-            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-            <mat-datepicker #picker2></mat-datepicker>
-          </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Ubicación</mat-label>
+      <mat-select formControlName="ubicacionId" required>
+        <mat-option
+          *ngFor="let ubicacion of ubicaciones"
+          [value]="ubicacion.ubicacionId"
+        >
+          {{ ubicacion.departamento }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
 
-<mat-form-field style="width: 100%;">
-  <mat-label>Ubicación</mat-label>
-  <mat-select formControlName="ubicacionId" required>
-    <mat-option *ngFor="let ubicacion of ubicaciones" [value]="ubicacion.ubicacionId">
-      {{ ubicacion.departamento }}
-    </mat-option>
-  </mat-select>
-</mat-form-field>
+  <!-- Fechas lado a lado -->
+  <div class="campo">
+    <mat-form-field appearance="outline">
+      <mat-label>Fecha de Adquisición</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker1"
+        formControlName="fechaAdquisicion"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+    </mat-form-field>
 
-  <!-- Más campos como marca, modelo, etc. -->
+    <mat-form-field appearance="outline">
+      <mat-label>Garantía</mat-label>
+      <input matInput [matDatepicker]="picker2" formControlName="garantiaFin" />
+      <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+      <mat-datepicker #picker2></mat-datepicker>
+    </mat-form-field>
+  </div>
 
   <div class="acciones">
     <button mat-button type="button" (click)="cancelar()">Cancelar</button>
-    <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Guardar</button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="submit"
+      [disabled]="form.invalid"
+    >
+      Guardar
+    </button>
   </div>
 </form>
