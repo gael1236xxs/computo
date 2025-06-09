@@ -139,6 +139,7 @@ export class InicioComponent implements OnInit {
       error: (err) => console.error('Error al crear equipo:', err),
     });
   }
+  
   editarEquipo(equipo: Equipos) {
     const sheetRef = this.bottomSheet.open(FormularioEquipoComponent, {
       data: equipo,

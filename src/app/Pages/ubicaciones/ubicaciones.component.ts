@@ -1,5 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import {
+  MatBottomSheet,
+  MatBottomSheetModule,
+} from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,6 +15,7 @@ import { Ubicacion } from '../../Models/Ubicaciones';
 import { Router } from '@angular/router';
 import { EquipoService } from '../../Services/equipos.service';
 import { UbicacionesService } from '../../Services/ubicaciones.service';
+import { FormularioUbicacionesComponent } from '../formulario-ubicaciones/formulario-ubicaciones.component';
 
 @Component({
   selector: 'app-ubicaciones',
@@ -31,16 +35,17 @@ import { UbicacionesService } from '../../Services/ubicaciones.service';
 })
 export class UbicacionesComponent implements OnInit {
   public ObtenerLista: Ubicacion[] = [];
-  displayedColumns: string[] = ['departamento', 'piso', 'oficina'];
+  displayedColumns: string[] = ['departamento', 'piso', 'oficina', 'acciones'];
 
-    dataSource: MatTableDataSource<Ubicacion> = new MatTableDataSource<Ubicacion>();
+  dataSource: MatTableDataSource<Ubicacion> =
+    new MatTableDataSource<Ubicacion>();
 
-    ubicacionesMap = new Map<number, string>();
+  ubicacionesMap = new Map<number, string>();
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-constructor(
+  constructor(
     private router: Router,
     private bottomSheet: MatBottomSheet,
     private ubicacionService: UbicacionesService
@@ -48,7 +53,7 @@ constructor(
     this.obtenerUbicaciones();
   }
 
-obtenerUbicaciones() {
+  obtenerUbicaciones() {
     this.ubicacionService.Lista().subscribe({
       next: (data) => {
         console.log('Datos recibidos:', data);
@@ -60,7 +65,7 @@ obtenerUbicaciones() {
     });
   }
 
-ngOnInit() {
+  ngOnInit() {
     this.ObtenerLista_E();
     this.ubicacionService.getUbicaciones().subscribe({
       next: (ubicaciones) => {
@@ -74,8 +79,7 @@ ngOnInit() {
     });
   }
 
-   ngAfterViewInit() {
-    // Se asignan después del renderizado del componente
+  ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
@@ -91,7 +95,7 @@ ngOnInit() {
     }
   }
 
-ObtenerLista_E() {
+  ObtenerLista_E() {
     this.ubicacionService.Lista().subscribe({
       next: (data) => {
         console.log('Equipos obtenidos:', data);
@@ -103,4 +107,55 @@ ObtenerLista_E() {
     });
   }
 
+  crearEquipo(ubicacion: Ubicacion) {
+    this.ubicacionService.crear(ubicacion).subscribe({
+      next: () => {
+        console.log('Equipo creado con éxito');
+        this.obtenerUbicaciones(); // Refrescar lista
+      },
+      error: (err) => console.error('Error al crear equipo:', err),
+    });
+  }
+
+  editarUbicacion(objeto: Ubicacion) {
+    const sheetRef = this.bottomSheet.open(FormularioUbicacionesComponent, {
+      data: objeto,
+    });
+
+    sheetRef.afterDismissed().subscribe((result) => {
+      if (result) {
+        this.ubicacionService.editar(result).subscribe({
+          next: () => {
+            console.log('Equipo actualizado con éxito');
+            this.obtenerUbicaciones(); // Refresca la tabla
+          },
+          error: (err) => console.error('Error al actualizar equipo:', err),
+        });
+      }
+    });
+  }
+
+  eliminarUbicacion(ubicacionId: number) {
+    if (confirm('¿Estás seguro de que deseas eliminar este equipo?')) {
+      this.ubicacionService.Eliminar(ubicacionId).subscribe({
+        next: () => {
+          console.log('Equipo eliminado con éxito');
+          this.obtenerUbicaciones(); // Refresca lista
+        },
+        error: (err) => console.error('Error al eliminar equipo:', err),
+      });
+    }
+  }
+
+abrirFormularioNuevoEquipo() {
+    const sheetRef = this.bottomSheet.open(FormularioUbicacionesComponent, {
+      data: null, // O simplemente no pongas 'data'
+    });
+
+    sheetRef.afterDismissed().subscribe((result) => {
+      if (result) {
+        this.crearEquipo(result);
+      }
+    });
+  }
 }

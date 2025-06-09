@@ -48,7 +48,6 @@ interface Food {
     MatSelectModule,
     MatInputModule,
   ],
-
   templateUrl: './formulario-equipo.component.html',
   providers: [provideNativeDateAdapter()],
   styleUrl: './formulario-equipo.component.css',
@@ -56,7 +55,6 @@ interface Food {
 export class FormularioEquipoComponent implements OnInit {
   form: FormGroup;
   ubicaciones: Ubicacion[] = [];
-
   estados = ['Activo', 'Inactivo', 'Pendiente'];
 
   constructor(
