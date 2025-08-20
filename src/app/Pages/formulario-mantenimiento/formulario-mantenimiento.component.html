@@ -1,0 +1,61 @@
+<!-- formulario-mantenimiento.component.html -->
+<form [formGroup]="form" (ngSubmit)="guardar()" class="p-4">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        {{ data?.mantenimientoId ? 'Editar Mantenimiento' : 'Nuevo Mantenimiento' }}
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="grid grid-cols-1 gap-4">
+        <!-- Selección de Equipo -->
+        <mat-form-field appearance="fill">
+          <mat-label>Equipo</mat-label>
+          <mat-select formControlName="equipoId" required>
+            <mat-option *ngFor="let equipo of equipos" [value]="equipo.equipoId">
+              {{ equipo.tipo }} - {{ equipo.marca }} ({{ equipo.modelo }})
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.get('equipoId')?.hasError('required')">
+            El equipo es <strong>requerido</strong>
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Fecha de Mantenimiento -->
+        <mat-form-field appearance="fill">
+          <mat-label>Fecha de Mantenimiento</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="fecha" required>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="form.get('fecha')?.hasError('required')">
+            La fecha es <strong>requerida</strong>
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Tipo de Mantenimiento -->
+        <mat-form-field appearance="fill">
+          <mat-label>Tipo de Mantenimiento</mat-label>
+          <mat-select formControlName="tipo" required>
+            <mat-option *ngFor="let tipo of tiposMantenimiento" [value]="tipo">
+              {{ tipo }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.get('tipo')?.hasError('required')">
+            El tipo es <strong>requerido</strong>
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Descripción -->
+        <mat-form-field appearance="fill">
+          <mat-label>Descripción</mat-label>
+          <textarea matInput formControlName="descripcion" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-raised-button color="warn" type="button" (click)="cancelar()">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="!form.valid">Guardar</button>
+    </mat-card-actions>
+  </mat-card>
+</form>
+

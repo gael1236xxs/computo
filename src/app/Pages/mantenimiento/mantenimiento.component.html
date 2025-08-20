@@ -1,0 +1,77 @@
+<mat-card appearance="outlined" class="custom-table-container">
+  <div class="titulo-seccion">
+    <h2>Control de Mantenimientos</h2>
+    <button
+      mat-mini-fab
+      color="primary"
+      (click)="abrirFormularioNuevoMantenimiento()"
+      aria-label="Agregar mantenimiento"
+    >
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>Buscar Mantenimiento</mat-label>
+    <input
+      matInput
+      (keyup)="applyFilter($event)"
+      placeholder="Buscar Mantenimiento"
+      #input
+    />
+  </mat-form-field>
+  <div class="mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-table">
+      <!-- Equipo -->
+      <ng-container matColumnDef="equipo">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Equipo</th>
+        <td mat-cell *matCellDef="let mantenimiento">{{ mantenimiento.equipo }}</td>
+      </ng-container>
+      <!-- Tipo -->
+      <ng-container matColumnDef="tipo">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Tipo</th>
+        <td mat-cell *matCellDef="let mantenimiento">{{ mantenimiento.tipo }}</td>
+      </ng-container>
+      <!-- Fecha -->
+      <ng-container matColumnDef="fecha">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha</th>
+        <td mat-cell *matCellDef="let mantenimiento">{{ mantenimiento.fecha | date }}</td>
+      </ng-container>
+      <!-- Estado -->
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+        <td mat-cell *matCellDef="let mantenimiento">{{ mantenimiento.estado }}</td>
+      </ng-container>
+      <!-- Acciones -->
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let mantenimiento">
+          <button
+            mat-icon-button
+            color="primary"
+            (click)="editarMantenimiento(mantenimiento)"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            color="warn"
+            (click)="eliminarMantenimiento(mantenimiento.id)"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="5">
+          No se encontró información para "{{ input.value }}"
+        </td>
+      </tr>
+    </table>
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25]"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</mat-card>

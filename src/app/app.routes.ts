@@ -3,6 +3,7 @@ import { InicioComponent } from './Pages/inicio/inicio.component';
 import { NavegacionComponent } from './Pages/navegacion/navegacion.component';
 import { UbicacionesComponent } from './Pages/ubicaciones/ubicaciones.component';
 import { UsuariosComponent } from './Pages/usuarios/usuarios.component';
+import { MantenimientosComponent } from './Pages/mantenimiento/mantenimiento.component';
 
 export const routes: Routes = [
 
@@ -18,7 +19,11 @@ export const routes: Routes = [
     {path: 'ubicaciones', component:UbicacionesComponent},
     {path: 'ubicaciones/Id', component:UbicacionesComponent},
 
-     {path: '',component:UsuariosComponent},
+    {path: '',component:UsuariosComponent},
     {path: 'usuarios', component:UsuariosComponent},
     {path: 'usuarios/Id', component:UsuariosComponent},
+
+    {path: '',component:MantenimientosComponent},
+    {path: 'mantenimiento', component:MantenimientosComponent},
+    {path: 'mantenimiento/Id', component:MantenimientosComponent},
 ];

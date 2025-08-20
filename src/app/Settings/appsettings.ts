@@ -1,4 +1,4 @@
 export const appsettings = {
-    apiUrl:"https://localhost:7255/api/"
+    apiUrl:"https://localhost:7081/api/"
 }
 

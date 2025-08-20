@@ -13,7 +13,6 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Ubicacion } from '../../Models/Ubicaciones';
 import { Router } from '@angular/router';
-import { EquipoService } from '../../Services/equipos.service';
 import { UbicacionesService } from '../../Services/ubicaciones.service';
 import { FormularioUbicacionesComponent } from '../formulario-ubicaciones/formulario-ubicaciones.component';
 
